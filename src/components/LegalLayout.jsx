@@ -1,26 +1,31 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function LegalLayout({ eyebrow, title, updated, children }) {
+  const { pathname } = useLocation()
+  usePageMeta(pathname)
+
   return (
     <div className="legal-page">
+      <a className="skip-link" href="#main">Vai al contenuto</a>
       <nav className="nav" id="nav">
-        <div className="nav-pill glass-strong">
-          <div className="nav-left">
-            <Link to="/" className="nav-mark" aria-label="Visionary">
-              <img src="/assets/visionary-logo.png" alt="Visionary" />
-            </Link>
-          </div>
-          <Link to="/" className="btn btn-ghost nav-cta">← Torna al sito</Link>
+        <div className="nav-pill">
+          <Link to="/" className="nav-mark" aria-label="Visionary, torna alla home">
+            <img src="/assets/visionary-logo-sm.webp" alt="Visionary" width="61" height="36" />
+          </Link>
+          <Link to="/" className="btn btn-glass nav-cta">← Torna al sito</Link>
         </div>
       </nav>
 
-      <header className="legal-header">
-        <span className="section-label">{eyebrow}</span>
-        <h1 className="legal-title">{title}</h1>
-        <p className="legal-updated">Ultimo aggiornamento: {updated}</p>
-      </header>
+      <main id="main">
+        <header className="legal-header">
+          <span className="section-label">{eyebrow}</span>
+          <h1 className="legal-title">{title}</h1>
+          {updated && <p className="legal-updated">Ultimo aggiornamento: {updated}</p>}
+        </header>
 
-      <div className="legal-body">{children}</div>
+        <div className="legal-body">{children}</div>
+      </main>
 
       <footer className="footer legal-footer">
         <div className="wrap">

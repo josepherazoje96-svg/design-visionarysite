@@ -276,7 +276,7 @@
    Statistiche: numeri più moderni
    ============================================================ */
 .stat .num {
-  font-family: 'Space Grotesk', var(--display); font-weight: 500;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', var(--display); font-weight: 500;
   font-size: clamp(2.4rem, 4.6vw, 4.2rem); letter-spacing: -.05em; line-height: 1;
   font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1, 'ss01' 1;
   display: flex; align-items: baseline; gap: 0;
@@ -359,3 +359,39 @@ html { overflow-x: clip; }
 
 /* Mobile: niente pillole Marketing → Vendita → …, resta solo il testo sotto */
 @media (max-width: 720px) { .chain { display: none; } }
+
+/* ============================================================
+   Accessibilità, form e aree toccabili
+   ============================================================ */
+.skip-link {
+  position: absolute; left: 16px; top: -64px; z-index: 300;
+  padding: 12px 18px; border-radius: 999px; background: #fff; color: #050505; font-weight: 600;
+  transition: top .2s;
+}
+.skip-link:focus { top: 16px; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.form-input:focus-visible, .calc-field-control input:focus-visible, .calc-report-fields input:focus-visible { outline: none; }
+
+/* campo trappola anti-bot: fuori dallo schermo, non raggiungibile con Tab */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* consenso privacy nei form */
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.5; color: var(--muted); cursor: pointer; margin-top: 6px; }
+.consent input { flex: none; width: 22px; height: 22px; margin-top: 1px; accent-color: #19b9ff; cursor: pointer; }
+.consent a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.calc-report-form .consent { margin-top: 14px; }
+
+/* testo minimo 12px */
+.svc-tag, .lane-tag, .msg b, .lead-clock small, .cx-cue, .case .rl, .founder-eyebrow, .f-col .h, .cr-label, .cx-trust { font-size: 12px; }
+
+@media (max-width: 720px) {
+  .nav-mark { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .f-col { gap: 0; }
+  .f-col a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .calc-field-control input[type="range"] { min-height: 44px; }
+  .consent input { width: 24px; height: 24px; }
+  .faq-q { min-height: 56px; }
+}
+
+.founder-tag, .form-step-sub { font-size: 12px; }

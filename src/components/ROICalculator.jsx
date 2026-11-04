@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const ASSUNZIONI = {
   tassoChiusura: 0.20,
@@ -31,6 +32,9 @@ export function ROICalculator() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [stato, setStato] = useState('idle') // idle | loading | done | error
+  const [consent, setConsent] = useState(false)
+  const [trap, setTrap] = useState('') // campo trappola anti-bot
+  const [errore, setErrore] = useState('')
 
   const aggiorna = (key) => (e) => {
     const n = Number(e.target.value)
@@ -61,7 +65,22 @@ export function ROICalculator() {
 
   const invia = async (e) => {
     e.preventDefault()
+    setErrore('')
     if (!email || !nome) return
+    if (!consent) {
+      setErrore("Per ricevere il report devi accettare l'informativa privacy.")
+      return
+    }
+    if (trap) { // bot: finge il successo senza inviare nulla
+      setStato('done')
+      return
+    }
+    try {
+      if (Date.now() - Number(localStorage.getItem('roi_last') || 0) < 60000) {
+        setErrore('Hai già richiesto il report da poco. Riprova tra un minuto.')
+        return
+      }
+    } catch (_) {}
     setStato('loading')
     try {
       await fetch(WEBHOOK_URL, {
@@ -70,6 +89,8 @@ export function ROICalculator() {
         body: JSON.stringify({
           nome,
           email,
+          consenso_privacy: true,
+          consenso_data: new Date().toISOString(),
           inputs: {
             leadAlMese: valori.leadAlMese,
             percPersi: valori.percPersi,
@@ -90,6 +111,7 @@ export function ROICalculator() {
           },
         }),
       })
+      try { localStorage.setItem('roi_last', String(Date.now())) } catch (_) {}
       setStato('done')
     } catch {
       setStato('error')
@@ -214,8 +236,24 @@ export function ROICalculator() {
                     {stato === 'loading' ? 'Invio in corso…' : 'Ricevi il Report Completo'}
                   </button>
                 </div>
-                {stato === 'error' && (
-                  <p className="calc-report-error">Qualcosa è andato storto. Riprova tra qualche secondo.</p>
+                <div className="hp-field" aria-hidden="true">
+                  <label>
+                    Non compilare questo campo
+                    <input type="text" name="company_website" tabIndex={-1} autoComplete="off"
+                      value={trap} onChange={(e) => setTrap(e.target.value)} />
+                  </label>
+                </div>
+                <label className="consent">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  <span>
+                    Ho letto l'<Link to="/privacy-policy">informativa privacy</Link> e acconsento
+                    a ricevere il report via email.
+                  </span>
+                </label>
+                {(errore || stato === 'error') && (
+                  <p className="calc-report-error" role="alert">
+                    {errore || 'Qualcosa è andato storto. Riprova tra qualche secondo.'}
+                  </p>
                 )}
               </form>
             </>

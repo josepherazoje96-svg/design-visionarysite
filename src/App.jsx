@@ -8,7 +8,9 @@ import { Odometer } from './components/Odometer'
 import { ROICalculator } from './components/ROICalculator'
 import { LeadScene } from './components/LeadScene'
 import { useAnimations } from './hooks/useAnimations'
+import { usePageMeta } from './hooks/usePageMeta'
 import CookiePolicy from './pages/CookiePolicy'
+import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 
@@ -21,6 +23,7 @@ export default function App() {
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/cookie-policy" element={<CookiePolicy />} />
       <Route path="/termini-e-condizioni" element={<TermsOfService />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
@@ -32,6 +35,7 @@ const MARQUEE = [
 
 function Landing() {
   useAnimations()
+  usePageMeta('/')
   const [menu, setMenu] = useState(false)
 
   useEffect(() => {
@@ -48,11 +52,13 @@ function Landing() {
     <>
       <AnimatedBg />
 
+      <a className="skip-link" href="#main">Vai al contenuto</a>
+
       {/* NAV */}
       <nav className="nav" id="nav">
         <div className="nav-pill rise" style={{ '--d': '0s' }}>
           <a href="#top" className="nav-mark" aria-label="Visionary">
-            <img src="/assets/visionary-logo.png" alt="Visionary" />
+            <img src="/assets/visionary-logo-sm.webp" alt="Visionary" width="61" height="36" />
           </a>
           <div className="nav-links">
             <a href="#automazioni">Servizi</a>
@@ -60,7 +66,7 @@ function Landing() {
             <a href="#casi">Casi studio</a>
             <a href="#fondatore">Chi sono</a>
           </div>
-          <a href="#prezzi" className="btn btn-white nav-cta">Prenota Call</a>
+          <a href="#prezzi" className="btn btn-white nav-cta">Analisi gratuita</a>
           <button
             type="button"
             className={`burger${menu ? ' is-open' : ''}`}
@@ -80,9 +86,10 @@ function Landing() {
           <li><a href="#casi">Casi studio</a></li>
           <li><a href="#fondatore">Chi sono</a></li>
         </ul>
-        <a href="#prezzi" className="btn btn-white btn-lg">Prenota Call</a>
+        <a href="#prezzi" className="btn btn-white btn-lg">Richiedi l'analisi gratuita</a>
       </div>
 
+      <main id="main">
       {/* HERO */}
       <header id="top" className="cx-hero">
         <div className="cx-plate" aria-hidden="true">
@@ -110,8 +117,8 @@ function Landing() {
             Riduci i costi, aumenta la produttività e libera tempo grazie a sistemi IA su misura.
           </p>
           <div className="cx-cta rise" style={{ '--d': '.36s' }}>
-            <a href="#contatto" className="btn btn-glass btn-lg">
-              Richiedi un'analisi gratuita
+            <a href="#prezzi" className="btn btn-glass btn-lg">
+              Richiedi l'analisi gratuita
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg>
             </a>
             <a href="#processo" className="btn btn-text btn-lg">
@@ -417,7 +424,7 @@ function Landing() {
             </h2>
             <p className="sub">Nessun impegno. Nessuna demo. Solo un'analisi reale del tuo caso.</p>
             <a href="#prezzi" className="btn btn-white btn-lg">
-              Prenota la chiamata gratuita
+              Richiedi l'analisi gratuita
             </a>
             <p className="urgency">
               Prendiamo al massimo <b>4 nuovi clienti</b> al mese. Questo mese restano <b>2 posti</b>.
@@ -426,13 +433,15 @@ function Landing() {
         </div>
       </section>
 
+      </main>
+
       {/* FOOTER */}
       <footer className="footer">
         <div className="wrap">
           <div className="footer-top">
             <div>
               <a href="#top" className="footer-logo" aria-label="Visionary">
-                <img src="/assets/visionary-logo.png" alt="Visionary" />
+                <img src="/assets/visionary-logo-sm.webp" alt="Visionary" width="75" height="44" loading="lazy" />
               </a>
               <p className="f-tag">
                 L'intelligenza artificiale non è più un'opzione, è una necessità competitiva.
@@ -448,7 +457,7 @@ function Landing() {
               </div>
               <div className="f-col">
                 <span className="h">Contatti</span>
-                <a href="#prezzi">Prenota una call</a>
+                <a href="#prezzi">Richiedi l'analisi gratuita</a>
                 <a href="mailto:visionary.iasolution@gmail.com">visionary.iasolution@gmail.com</a>
               </div>
               <div className="f-col">

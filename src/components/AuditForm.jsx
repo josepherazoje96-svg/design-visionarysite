@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { Link } from 'react-router-dom'
 
 export function AuditForm() {
   const [step, setStep] = useState(1)
@@ -15,6 +16,8 @@ export function AuditForm() {
   const [software, setSoftware] = useState('')
   const [bottleneck, setBottleneck] = useState('')
   const [note, setNote] = useState('')
+  const [consent, setConsent] = useState(false)
+  const [trap, setTrap] = useState('') // campo trappola anti-bot: un utente vero non lo vede né lo compila
 
   const submitBtnRef = useRef(null)
 
@@ -42,10 +45,25 @@ export function AuditForm() {
       setError('Seleziona fatturato e collo di bottiglia per continuare.')
       return
     }
+    if (!consent) {
+      setError("Per inviare la richiesta devi accettare l'informativa privacy.")
+      return
+    }
+    if (trap) { // bot: finge il successo senza inviare nulla
+      setStep(3)
+      return
+    }
+    try {
+      if (Date.now() - Number(localStorage.getItem('audit_last') || 0) < 60000) {
+        setError('Hai già inviato una richiesta da poco. Riprova tra un minuto.')
+        return
+      }
+    } catch (_) {}
     setSubmitting(true)
     const messaggio = `Ruolo: ${ruolo || '—'} | Sito: ${sito || '—'} | Fatturato: ${fatturato} | Software: ${software || '—'} | Collo di bottiglia: ${bottleneck} | Note: ${note || '—'}`
     try {
       localStorage.setItem('converted', '1')
+      localStorage.setItem('audit_last', String(Date.now()))
       await fetch('https://newn8n.visionaryntelligence.com/webhook/c497cc91-2714-4635-aa2b-afa9689d2abe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -59,6 +77,8 @@ export function AuditForm() {
           software: software || '',
           bottleneck,
           note: note || '',
+          consenso_privacy: true,
+          consenso_data: new Date().toISOString(),
         }),
       })
     } catch (_) {}
@@ -246,6 +266,20 @@ export function AuditForm() {
                         placeholder="Cosa ti blocca di più in questo momento? Cosa vorresti automatizzare prima?"
                         value={note} onChange={e => setNote(e.target.value)} />
                     </div>
+                    <div className="hp-field" aria-hidden="true">
+                      <label>
+                        Non compilare questo campo
+                        <input type="text" name="company_website" tabIndex={-1} autoComplete="off"
+                          value={trap} onChange={e => setTrap(e.target.value)} />
+                      </label>
+                    </div>
+                    <label className="consent">
+                      <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
+                      <span>
+                        Ho letto l'<Link to="/privacy-policy">informativa privacy</Link> e acconsento
+                        al trattamento dei miei dati per essere ricontattato.
+                      </span>
+                    </label>
                   </div>
                 </div>
               )}
@@ -294,13 +328,13 @@ export function AuditForm() {
                   </div>
                   <p className="form-privacy">
                     I tuoi dati sono al sicuro.{' '}
-                    <a href="/privacy" className="form-privacy-link">Privacy Policy</a>
+                    <Link to="/privacy-policy" className="form-privacy-link">Privacy Policy</Link>
                   </p>
                 </>
               )}
 
               {step === 3 && (
-                <a href="#calcolatore" className="audit-btn audit-btn--outlined audit-btn--full">
+                <a href="#calcolatrice" className="audit-btn audit-btn--outlined audit-btn--full">
                   Calcola la mia perdita annua →
                 </a>
               )}

@@ -1,0 +1,84 @@
+# Configurazione nginx consigliata per visionaryntelligence.com
+# Da adattare al server (percorsi, certificati) e da attivare con: nginx -t && systemctl reload nginx
+#
+# Cosa risolve rispetto alla configurazione attuale:
+#  - pagine /privacy-policy, /cookie-policy, /termini-e-condizioni raggiungibili anche aprendole direttamente
+#    (la build le genera come cartelle con index.html: nessun fallback SPA necessario)
+#  - 404 con la pagina del sito (dist/404.html) e codice HTTP 404 corretto
+#  - www -> dominio principale, http -> https
+#  - header di sicurezza, compressione e cache degli asset
+
+# --- http: tutto verso https sul dominio principale
+server {
+    listen 80;
+    listen [::]:80;
+    server_name visionaryntelligence.com www.visionaryntelligence.com;
+    return 301 https://visionaryntelligence.com$request_uri;
+}
+
+# --- https www: verso il dominio principale (richiede il record DNS "www" e il certificato anche per www)
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.visionaryntelligence.com;
+    ssl_certificate     /etc/letsencrypt/live/visionaryntelligence.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/visionaryntelligence.com/privkey.pem;
+    return 301 https://visionaryntelligence.com$request_uri;
+}
+
+# --- https: il sito
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name visionaryntelligence.com;
+
+    ssl_certificate     /etc/letsencrypt/live/visionaryntelligence.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/visionaryntelligence.com/privkey.pem;
+
+    root /var/www/visionary/dist;      # <- cartella creata da "npm run build"
+    index index.html;
+
+    # Header di sicurezza
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()" always;
+    # CSP: font, immagini e video sono tutti locali; l'unico servizio esterno è il webhook dei form (n8n).
+    # Gli stili in linea servono a React (attributi style). Se aggiungerete analytics, aggiornate script-src/connect-src.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://newn8n.visionaryntelligence.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" always;
+
+    # Compressione
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml text/xml;
+    gzip_min_length 1024;
+
+    # Le pagine sono cartelle con index.html: /privacy-policy serve privacy-policy/index.html
+    location / {
+        try_files $uri $uri/index.html =404;
+    }
+
+    # File con hash nel nome: cache lunga
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        # gli header add_header sopra non si ereditano quando se ne definisce uno qui: ripeterli
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    # HTML: sempre ricontrollato
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # Pagina 404 del sito, con codice 404
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

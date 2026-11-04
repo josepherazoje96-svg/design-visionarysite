@@ -69,7 +69,11 @@ export function Founder() {
           <div className="founder-photo-col reveal">
             <div className="founder-frame">
               <img
-                src="/assets/ricrea_l'immagine_in_verticale_2K_202605271418.jpeg"
+                src="/assets/founder.webp"
+                width="800"
+                height="1433"
+                loading="lazy"
+                decoding="async"
                 alt="Joseph, fondatore di Visionary"
                 className="founder-photo"
               />
