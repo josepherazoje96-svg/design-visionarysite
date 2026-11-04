@@ -3,6 +3,5 @@ dist
 dist-ssr
 .git
 .playwright-mcp
-docs
 .env*
 npm-debug.log
