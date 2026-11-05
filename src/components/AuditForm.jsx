@@ -62,7 +62,6 @@ export function AuditForm() {
     setSubmitting(true)
     const messaggio = `Ruolo: ${ruolo || '—'} | Sito: ${sito || '—'} | Fatturato: ${fatturato} | Software: ${software || '—'} | Collo di bottiglia: ${bottleneck} | Note: ${note || '—'}`
     try {
-      localStorage.setItem('converted', '1')
       localStorage.setItem('audit_last', String(Date.now()))
       await fetch('https://newn8n.visionaryntelligence.com/webhook/c497cc91-2714-4635-aa2b-afa9689d2abe', {
         method: 'POST',

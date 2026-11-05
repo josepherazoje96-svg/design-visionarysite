@@ -10,6 +10,10 @@ import './styles/forms.css'
 import './styles/cinema.css'
 import './styles/liquid.css'
 import App from './App.jsx'
+import { initConsent } from './lib/consent'
+
+// riattiva gli strumenti per cui l'utente ha già dato il consenso
+initConsent()
 
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'

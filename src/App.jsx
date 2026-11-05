@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import { AnimatedBg } from './components/AnimatedBg'
 import { AuditForm } from './components/AuditForm'
+import { CookieBanner } from './components/CookieBanner'
 import { FAQ } from './components/FAQ'
 import { Founder } from './components/Founder'
 import { Odometer } from './components/Odometer'
@@ -9,6 +10,7 @@ import { ROICalculator } from './components/ROICalculator'
 import { LeadScene } from './components/LeadScene'
 import { useAnimations } from './hooks/useAnimations'
 import { usePageMeta } from './hooks/usePageMeta'
+import { openCookiePrefs } from './lib/consent'
 import CookiePolicy from './pages/CookiePolicy'
 import NotFound from './pages/NotFound'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -18,13 +20,16 @@ const HERO_VIDEO = '/assets/hero.mp4'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/cookie-policy" element={<CookiePolicy />} />
-      <Route path="/termini-e-condizioni" element={<TermsOfService />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/cookie-policy" element={<CookiePolicy />} />
+        <Route path="/termini-e-condizioni" element={<TermsOfService />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <CookieBanner />
+    </>
   )
 }
 
@@ -464,14 +469,12 @@ function Landing() {
                 <span className="h">Note legali</span>
                 <Link to="/privacy-policy">Privacy Policy</Link>
                 <Link to="/cookie-policy">Cookie Policy</Link>
+                <button type="button" className="f-link-btn" onClick={openCookiePrefs}>Gestisci cookie</button>
                 <Link to="/termini-e-condizioni">Termini e Condizioni</Link>
               </div>
             </div>
           </div>
           <div className="footer-bottom">
-            <span className="privacy">
-              I tuoi dati restano nei tuoi strumenti: non li trasferiamo, non li archiviamo su server di terze parti.
-            </span>
             <span>© 2026 Visionary. Tutti i diritti riservati.</span>
           </div>
         </div>
