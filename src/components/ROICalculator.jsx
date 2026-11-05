@@ -87,8 +87,8 @@ export function ROICalculator() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nome,
-          email,
+          nome: nome.trim(),
+          email: email.trim().toLowerCase(),
           consenso_privacy: true,
           consenso_data: new Date().toISOString(),
           inputs: {

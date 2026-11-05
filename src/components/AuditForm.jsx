@@ -68,7 +68,7 @@ export function AuditForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nome,
-          email,
+          email: email.trim().toLowerCase(),
           azienda,
           sito: sito || '',
           ruolo: ruolo || '',
