@@ -35,17 +35,35 @@ const FAQS = [
   },
 ]
 
-// su smartphone si vedono le prime domande, le altre compaiono con il pulsante
-const FAQ_VISIBLE_MOBILE = 3
+// in vista restano le due obiezioni principali, le altre stanno nel menù a tendina
+const IN_VISTA = 2
 
 export function FAQ() {
   const [openIdx, setOpenIdx] = useState(null)
-  const [showAll, setShowAll] = useState(false)
   const panelRefs = useRef([])
 
   const toggle = (idx) => {
     setOpenIdx((prev) => (prev === idx ? null : idx))
   }
+
+  const voce = (faq, idx) => (
+    <div key={faq.q} className={`faq-item lg${openIdx === idx ? ' open' : ''}`}>
+      <button type="button" className="faq-q" aria-expanded={openIdx === idx} onClick={() => toggle(idx)}>
+        {faq.q} <span className="faq-icon" />
+      </button>
+      <div
+        className="faq-a"
+        ref={(el) => { panelRefs.current[idx] = el }}
+        style={{
+          maxHeight: openIdx === idx
+            ? (panelRefs.current[idx]?.scrollHeight ?? 0) + 'px'
+            : undefined,
+        }}
+      >
+        <div className="faq-a-inner">{faq.a}</div>
+      </div>
+    </div>
+  )
 
   return (
     <section className="section-pad" id="faq">
@@ -55,35 +73,20 @@ export function FAQ() {
           <h2><span className="grad-text">Risposte dirette</span>.</h2>
         </div>
 
-        <div className={`faq-grid reveal${showAll ? ' is-all' : ''}`}>
-          {FAQS.map((faq, idx) => (
-            <div key={idx} className={`faq-item${openIdx === idx ? ' open' : ''}${idx >= FAQ_VISIBLE_MOBILE ? ' faq-extra' : ''}`}>
-              <button className="faq-q" onClick={() => toggle(idx)}>
-                {faq.q} <span className="faq-icon" />
-              </button>
-              <div
-                className="faq-a"
-                ref={(el) => { panelRefs.current[idx] = el }}
-                style={{
-                  maxHeight: openIdx === idx
-                    ? (panelRefs.current[idx]?.scrollHeight ?? 0) + 'px'
-                    : undefined,
-                }}
-              >
-                <div className="faq-a-inner">{faq.a}</div>
-              </div>
-            </div>
-          ))}
+        <div className="faq-grid reveal">
+          {FAQS.slice(0, IN_VISTA).map(voce)}
         </div>
 
-        <button
-          type="button"
-          className="faq-more btn btn-glass"
-          aria-expanded={showAll}
-          onClick={() => setShowAll((v) => !v)}
-        >
-          {showAll ? 'Mostra meno' : `Mostra tutte le domande (${FAQS.length})`}
-        </button>
+        <details className="faq-menu reveal">
+          <summary>
+            <span>Altre domande</span>
+            <small>{FAQS.length - IN_VISTA}</small>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
+          <div className="faq-grid">
+            {FAQS.slice(IN_VISTA).map((faq, i) => voce(faq, i + IN_VISTA))}
+          </div>
+        </details>
 
         <div className="faq-foot reveal">
           <a href="#contatto" className="arrow-link">

@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import { AnimatedBg } from './components/AnimatedBg'
 import { AuditForm } from './components/AuditForm'
+import { CaseStudies } from './components/CaseStudies'
 import { CookieBanner } from './components/CookieBanner'
 import { FAQ } from './components/FAQ'
 import { Founder } from './components/Founder'
 import { Odometer } from './components/Odometer'
 import { ROICalculator } from './components/ROICalculator'
 import { LeadScene } from './components/LeadScene'
+import { Services } from './components/Services'
 import { useAnimations } from './hooks/useAnimations'
 import { usePageMeta } from './hooks/usePageMeta'
 import { openCookiePrefs } from './lib/consent'
@@ -170,14 +172,15 @@ function Landing() {
         </div>
       </div>
 
-      {/* PROBLEMA: scena pinned */}
+      {/* PROBLEMA: simulazione */}
       <LeadScene />
 
       <section className="section-pad problema">
         <div className="wrap">
           <div className="chain reveal" aria-label="Ogni azienda funziona allo stesso modo">
-            <span>Marketing</span><i>→</i><span>Vendita</span><i>→</i><span>Chiusura</span><i>→</i>
-            <span>Onboarding</span><i>→</i><span>Delivery</span><i>→</i><span>Post-vendita</span>
+            {['Marketing', 'Vendita', 'Chiusura', 'Onboarding', 'Delivery', 'Post-vendita'].map((n, i) => (
+              <span key={n} style={{ '--n': i }}>{n}</span>
+            ))}
           </div>
           <div className="body reveal">
             <p>Ogni azienda funziona esattamente allo stesso modo: Marketing → Vendita → Chiusura → Onboarding → Delivery → Post-vendita.</p>
@@ -198,83 +201,7 @@ function Landing() {
       <ROICalculator />
 
       {/* SERVIZI */}
-      <section className="section-pad" id="automazioni">
-        <div className="wrap">
-          <div className="svc-head reveal">
-            <span className="section-label">02 · Servizi</span>
-            <h2>Quello che possiamo fare per <span className="grad-text">te</span>.</h2>
-            <p className="svc-subtitle">Qualcosa ti ruba ore o stai perdendo lead? Lo automatizziamo o lo costruiamo su misura. Ci dici cosa serve, ti proponiamo la soluzione.</p>
-            <p className="svc-niche">Ideale per studi professionali, cliniche estetiche, agenzie immobiliari e imprenditori a Torino e in tutta Italia: dove un appuntamento perso vale centinaia di euro.</p>
-          </div>
-
-          <div className="svc-list">
-            <article className="svc-row reveal">
-              <span className="svc-idx">01</span>
-              <h3>Automatizzazioni su misura</h3>
-              <div>
-                <p>Se si fa a mano e si ripete, si può automatizzare. Lead generation, preventivi automatici, qualificatori di lead, risposte, prenotazione appuntamenti e connessione dei tuoi strumenti.</p>
-                <div className="svc-tags">
-                <span className="svc-tag">Lead generation</span>
-                <span className="svc-tag">Preventivi automatici</span>
-                <span className="svc-tag">Qualificatore lead</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <span className="svc-idx">02</span>
-              <h3>Chatbot e Agente AI</h3>
-              <div>
-                <p>Un assistente che risponde e vende per te 24/7. Addestrato con il tuo business, il tuo brand e i tuoi processi, connesso al tuo WhatsApp o al tuo sito.</p>
-                <div className="svc-tags">
-                <span className="svc-tag">Bot WhatsApp</span>
-                <span className="svc-tag">Assistenza 24/7</span>
-                <span className="svc-tag">CRM connesso</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <span className="svc-idx">03</span>
-              <h3>Siti web e applicazioni</h3>
-              <div>
-                <p>Siti web, landing page e funnel che vendono, e app su misura per il tuo business. Design curato, veloci e pronti a convertire le visite in clienti.</p>
-                <div className="svc-tags">
-                <span className="svc-tag">Siti & landing</span>
-                <span className="svc-tag">Funnel di vendita</span>
-                <span className="svc-tag">App su misura</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <span className="svc-idx">04</span>
-              <h3>Software su misura</h3>
-              <div>
-                <p>Sviluppo il sistema che il tuo business necessita: il tuo CRM proprietario, pannelli di controllo, strumenti interni e piattaforme costruite al tuo modo di lavorare.</p>
-                <div className="svc-tags">
-                <span className="svc-tag">CRM proprietario</span>
-                <span className="svc-tag">Pannelli & dashboard</span>
-                <span className="svc-tag">Strumenti interni</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <span className="svc-idx">05</span>
-              <h3>Presenza online, senza il tuo tempo</h3>
-              <div>
-                <p>Il tuo avatar AI che comunica con il tuo volto, la tua voce e il tuo stile. Strategia, piano editoriale e contenuti: pubblicati senza bloccare la tua agenda.</p>
-                <div className="svc-tags">
-                <span className="svc-tag">Avatar AI</span>
-                <span className="svc-tag">Piano editoriale</span>
-                <span className="svc-tag">Produzione contenuti</span>
-              </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+      <Services />
 
       {/* PROCESSO */}
       <section className="section-pad processo" id="processo">
@@ -286,25 +213,25 @@ function Landing() {
 
           <div className="steps">
             <div className="steps-fill" aria-hidden="true" />
-            <div className="step">
+            <div className="step" style={{ '--i': 0 }}>
               <div className="s-num">01</div>
               <h3>Analisi</h3>
               <div className="s-time">1 incontro · 30 minuti</div>
               <p>Capiamo quali processi consumano più ore e dove stai perdendo lead.</p>
             </div>
-            <div className="step">
+            <div className="step" style={{ '--i': 1 }}>
               <div className="s-num">02</div>
               <h3>Progettazione</h3>
               <div className="s-time">3–5 giorni</div>
               <p>Stabiliamo cosa automatizzare, in quale ordine, con gli strumenti che hai già.</p>
             </div>
-            <div className="step">
+            <div className="step" style={{ '--i': 2 }}>
               <div className="s-num">03</div>
               <h3>Costruzione</h3>
               <div className="s-time">2–3 settimane</div>
               <p>Costruiamo e testiamo il sistema. Nessun codice da parte tua. Nessuna configurazione.</p>
             </div>
-            <div className="step">
+            <div className="step" style={{ '--i': 3 }}>
               <div className="s-num">04</div>
               <h3>Avvio</h3>
               <div className="s-time">Online + monitoraggio</div>
@@ -319,96 +246,7 @@ function Landing() {
       </section>
 
       {/* CASI STUDIO */}
-      <section className="section-pad" id="casi">
-        <div className="wrap">
-          <div className="sec-head reveal">
-            <span className="section-label">04 · Casi studio</span>
-            <h2>4 casi. <span className="grad-text">Risultati misurabili</span>. Niente stime.</h2>
-          </div>
-
-          <div className="cases">
-            <article className="case" style={{ '--k': 0 }}>
-              <div>
-                <span className="c-co">Studio Dentistico</span>
-                <div className="metric">−80%
-                <span className="metric-sub">no-show dopo l'automazione</span></div>
-              </div>
-              <div className="case-body">
-                <div className="row">
-                <span className="rl">Problema</span>
-                <span className="rv">Il 30–40% degli appuntamenti saltava senza preavviso. La segreteria passava ore a richiamare i pazienti.</span>
-              </div>
-              <div className="row">
-                <span className="rl">Soluzione</span>
-                <span className="rv">Sequenza automatica di conferma e reminder via WhatsApp: nessun intervento manuale, zero dimenticanze.</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="case" style={{ '--k': 1 }}>
-              <div>
-                <span className="c-co">Clinica Estetica</span>
-                <div className="metric">14h
-                <span className="metric-sub">risparmiate a settimana su burocrazia e follow-up</span></div>
-              </div>
-              <div className="case-body">
-                <div className="row">
-                <span className="rl">Problema</span>
-                <span className="rv">Ogni paziente richiedeva inserimento manuale: cartella, modulo di consenso, reminder pre-procedura e follow-up post-trattamento. La segreteria gestiva tutto a mano.</span>
-              </div>
-              <div className="row">
-                <span className="rl">Soluzione</span>
-                <span className="rv">Flusso automatizzato dalla prenotazione: modulo anamnestico inviato in anticipo via WhatsApp, reminder 48h e 2h prima della procedura, follow-up post-trattamento per raccogliere feedback e proporre il prossimo appuntamento.</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="case" style={{ '--k': 2 }}>
-              <div>
-                <span className="c-co">Agenzia Immobiliare</span>
-                <div className="metric">3×
-                <span className="metric-sub">lead lavorati con lo stesso team</span></div>
-              </div>
-              <div className="case-body">
-                <div className="row">
-                <span className="rl">Problema</span>
-                <span className="rv">I lead arrivavano da più canali e venivano persi o seguiti in ritardo. Nessuna sequenza definita di follow-up.</span>
-              </div>
-              <div className="row">
-                <span className="rl">Soluzione</span>
-                <span className="rv">Assistente AI che qualifica ogni richiesta, risponde entro 2 minuti e attiva il follow-up giusto in base al profilo del lead.</span>
-              </div>
-              </div>
-            </article>
-
-            <article className="case" style={{ '--k': 3 }}>
-              <div>
-                <span className="c-co">Imprenditore / Personal Brand</span>
-                <div className="metric">0h
-                <span className="metric-sub">passate davanti alla telecamera ogni settimana</span></div>
-              </div>
-              <div className="case-body">
-                <div className="row">
-                <span className="rl">Problema</span>
-                <span className="rv">Costruire autorevolezza online richiede tempo: idee da trovare, video da registrare, contenuti da pianificare. Per molti imprenditori la creazione di contenuti diventa l'ultima priorità.</span>
-              </div>
-              <div className="row">
-                <span className="rl">Soluzione</span>
-                <span className="rv">Creiamo una versione digitale di te, capace di comunicare con il tuo volto, la tua voce e il tuo stile. Ci occupiamo di strategia, calendario editoriale e idee contenuto, così pubblichi con continuità senza bloccare la tua agenda.</span>
-              </div>
-              </div>
-            </article>
-          </div>
-
-          <div className="cases-cta reveal">
-            <p className="cases-cta-eyebrow">Appuntamenti persi. Ore sprecate sul gestionale. Lead che non rispondono. Contenuti che non escono mai.</p>
-            <a href="#prezzi" className="btn btn-white btn-lg">
-              Sì, lo voglio anche per la mia azienda →
-            </a>
-            <p className="cases-cta-sub">Diagnosi gratuita · Risposta entro 24h · Zero impegno</p>
-          </div>
-        </div>
-      </section>
+      <CaseStudies />
 
       {/* IL FONDATORE */}
       <Founder />

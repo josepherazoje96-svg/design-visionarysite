@@ -9,6 +9,7 @@ import './styles/tailwind.css'
 import './styles/forms.css'
 import './styles/cinema.css'
 import './styles/liquid.css'
+import './styles/sections.css'
 import App from './App.jsx'
 import { initConsent } from './lib/consent'
 

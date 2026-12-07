@@ -43,7 +43,7 @@ export function useAnimations() {
     }
 
     // Liquid glass: pannelli riconosciuti qui, luce che segue il cursore
-    const GLASS = '.stat, .lane, .calc-inputs, .calc-result, .calc-report-cta, .audit-form-wrap, .faq-item, .cta-card, .founder-frame, .cr-kpi'
+    const GLASS = '.stat, .audit-form-wrap, .faq-item, .cta-card'
     document.querySelectorAll(GLASS).forEach((el) => el.classList.add('lg'))
     let glassRaf = 0
     let glassEv = null
