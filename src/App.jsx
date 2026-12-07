@@ -73,7 +73,7 @@ function Landing() {
             <a href="#casi">Casi studio</a>
             <a href="#fondatore">Chi sono</a>
           </div>
-          <a href="#prezzi" className="btn btn-white nav-cta">Analisi gratuita</a>
+          <a href="#prezzi" className="btn btn-white nav-cta">Richiedi l'analisi gratuita</a>
           <button
             type="button"
             className={`burger${menu ? ' is-open' : ''}`}
@@ -240,7 +240,7 @@ function Landing() {
           </div>
 
           <a href="#prezzi" className="arrow-link reveal">
-            Prenota la prima analisi gratuita <span className="ar">→</span>
+            Richiedi l'analisi gratuita <span className="ar">→</span>
           </a>
         </div>
       </section>

@@ -54,7 +54,7 @@ rules:
 | Calcolatore | Dashboard finanziaria + report su foglio chiaro (unica superficie chiara) | Cifre che scorrono, barre che si ridisegnano |
 | 02 Servizi | Editoriale: titoli grandi a sinistra, uno schermo fisso a destra | Lo schermo cambia con lo scroll |
 | 03 Processo | Linea di montaggio su carta tecnica | La linea collega i quattro passi |
-| 04 Casi | La cifra domina | Problema → Soluzione |
+| 04 Casi | La cifra domina | Problema → Soluzione, schede impilate anche sul telefono |
 | Storia | Quattro scene cinematografiche a tutta larghezza | Zoom lento |
 | Navbar | Opaca solo dopo lo scroll | |
 
@@ -76,3 +76,7 @@ rules:
 # Voce
 
 Seconda persona singolare, frasi brevi, diretta. Niente "rivoluzionario", "incredibile", "scalare senza limiti".
+
+## Una sola CTA
+
+Ogni pulsante o link che porta al form dice **"Richiedi l'analisi gratuita"** (scelta di Joseph, 2026-12-07). Niente varianti.

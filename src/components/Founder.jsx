@@ -60,7 +60,7 @@ export function Founder() {
                 <p className="film-chapter"><b>Capitolo {step.num}</b><i />{step.eyebrow}</p>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
-                {step.now && <a href="#prezzi" className="btn btn-white founder-cta">Parla con Joseph →</a>}
+                {step.now && <a href="#prezzi" className="btn btn-white founder-cta">Richiedi l'analisi gratuita</a>}
               </div>
               {step.now && (
                 <figure className="film-portrait">

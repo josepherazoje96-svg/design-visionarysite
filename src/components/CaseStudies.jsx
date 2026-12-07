@@ -78,7 +78,7 @@ export function CaseStudies() {
         <div className="cases-cta reveal">
           <p className="cases-cta-eyebrow">Appuntamenti persi. Ore sprecate sul gestionale. Lead che non rispondono. Contenuti che non escono mai.</p>
           <a href="#prezzi" className="btn btn-white btn-lg">
-            Sì, lo voglio anche per la mia azienda →
+            Richiedi l'analisi gratuita
           </a>
           <p className="cases-cta-sub">Diagnosi gratuita · Risposta entro 24h · Zero impegno</p>
         </div>
