@@ -500,7 +500,7 @@
   .cx-h1 { margin-top: 22px; }
   .cx-sub { margin-top: 18px; }
   .cx-cta { margin-top: 26px; gap: 8px; }
-  .cx-trust { margin-top: 18px; gap: 6px 18px; font-size: 11px; }
+  .cx-trust { margin-top: 18px; gap: 6px 18px; font-size: 11px; justify-content: center; }
   .cx-cue { display: none; }
 
   .btn-lg { padding: 14px 24px; font-size: 15px; }
