@@ -301,7 +301,7 @@ function Landing() {
               <div className="f-col">
                 <span className="h">Contatti</span>
                 <a href="#prezzi">Richiedi l'analisi gratuita</a>
-                <a href="mailto:visionary.iasolution@gmail.com">visionary.iasolution@gmail.com</a>
+                <a href="mailto:info@visionaryntelligence.com">info@visionaryntelligence.com</a>
               </div>
               <div className="f-col">
                 <span className="h">Note legali</span>

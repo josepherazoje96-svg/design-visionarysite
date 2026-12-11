@@ -404,8 +404,8 @@ export default function PrivacyPolicy() {
           seguenti canali:
         </p>
         <ul>
-          <li><b>Email:</b> visionary.iasolution@gmail.com</li>
-          <li><b>Telefono:</b> 3489015733 / 3793104418</li>
+          <li><b>Email:</b> info@visionaryntelligence.com</li>
+          <li><b>Telefono:</b> 3793104418 / 3793104418</li>
           <li>
             <b>Modulo di contatto:</b> può eventualmente contattarci anche compilando il form di
             contatto disponibile sul nostro sito web visionaryntelligence.com (se presente).

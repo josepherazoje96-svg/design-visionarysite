@@ -30,7 +30,7 @@ export default function CookiePolicy() {
           Per qualsiasi informazione sul trattamento dei dati personali effettuato dal Titolare,
           può consultare la nostra{' '}
           <Link to="/privacy-policy" className="legal-inline-link">Privacy Policy</Link>. Per
-          contattarci: visionary.iasolution@gmail.com – 3489015733 / 3793104418.
+          contattarci: info@visionaryntelligence.com – 3793104418 / 3793104418.
         </p>
       </section>
 
@@ -52,8 +52,8 @@ export default function CookiePolicy() {
         <h2>2. Titolare e contatti</h2>
         <ul>
           <li><b>Titolare del trattamento:</b> Rodriguez Joseph Erazo</li>
-          <li><b>Email:</b> visionary.iasolution@gmail.com</li>
-          <li><b>Telefono:</b> 3489015733 / 3793104418</li>
+          <li><b>Email:</b> info@visionaryntelligence.com</li>
+          <li><b>Telefono:</b> 3793104418 / 3793104418</li>
           <li><b>Dominio:</b> visionaryntelligence.com</li>
         </ul>
       </section>
@@ -472,8 +472,8 @@ export default function CookiePolicy() {
           Per domande sulla presente Cookie Policy o per esercitare i Suoi diritti, può contattarci:
         </p>
         <ul>
-          <li><b>Email:</b> visionary.iasolution@gmail.com</li>
-          <li><b>Telefono:</b> 3489015733 / 3793104418</li>
+          <li><b>Email:</b> info@visionaryntelligence.com</li>
+          <li><b>Telefono:</b> 3793104418 / 3793104418</li>
         </ul>
       </section>
     </LegalLayout>

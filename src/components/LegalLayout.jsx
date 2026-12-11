@@ -33,7 +33,7 @@ export function LegalLayout({ eyebrow, title, updated, children }) {
           <div className="footer-bottom">
             <span className="privacy">
               Per domande su questo documento scrivi a{' '}
-              <a href="mailto:visionary.iasolution@gmail.com">visionary.iasolution@gmail.com</a>
+              <a href="mailto:info@visionaryntelligence.com">info@visionaryntelligence.com</a>
             </span>
             <button type="button" className="f-link-btn" onClick={openCookiePrefs}>Gestisci cookie</button>
             <span>© 2026 Visionary. Tutti i diritti riservati.</span>
