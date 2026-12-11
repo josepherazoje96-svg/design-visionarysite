@@ -29,6 +29,30 @@ function pageHtml(path) {
   html = sub(html, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${esc(meta.description)}"`)
   html = sub(html, /<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${esc(meta.title)}"`)
   html = sub(html, /<meta name="twitter:description" content="[^"]*"/, `<meta name="twitter:description" content="${esc(meta.description)}"`)
+  if (meta.articolo) {
+    const a = meta.articolo
+    const dati = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: a.titolo,
+      description: a.descrizione,
+      datePublished: a.data,
+      dateModified: a.aggiornato || a.data,
+      inLanguage: 'it-IT',
+      mainEntityOfPage: url,
+      image: `${SITE}/assets/og-image.jpg`,
+      author: { '@type': 'Organization', name: 'Visionary', url: SITE },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Visionary',
+        logo: { '@type': 'ImageObject', url: `${SITE}/assets/visionary-logo.png` },
+      },
+      citation: a.fonti.map((f) => f.url),
+    }
+    const json = JSON.stringify(dati).replace(/</g, '\\u003c')
+    html = sub(html, /<\/head>/, `<script type="application/ld+json">${json}</script></head>`)
+    html = sub(html, /<meta property="og:type" content="[^"]*"/, '<meta property="og:type" content="article"')
+  }
   if (path !== '/') {
     // le FAQ esistono solo in home: il dato strutturato deve corrispondere al contenuto visibile
     html = html.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*"@type": "FAQPage"[\s\S]*?<\/script>/, '')
@@ -51,5 +75,16 @@ for (const path of Object.keys(PAGES)) {
   }
   out.push(path === '/' ? 'index.html' : path.slice(1) + '/index.html')
 }
+// la sitemap statica contiene le pagine fisse; elenco e articoli si aggiungono qui
+const voci = Object.entries(PAGES)
+  .filter(([, m]) => m.articolo)
+  .map(([path, m]) => [path, m.articolo.aggiornato || m.articolo.data])
+const ultima = voci.map(([, d]) => d).sort().at(-1)
+const xml = [['/articoli', ultima], ...voci]
+  .map(([path, d]) => `  <url>\n    <loc>${SITE}${path}</loc>\n    <lastmod>${d}</lastmod>\n  </url>\n`)
+  .join('')
+const sitemap = resolve('dist/sitemap.xml')
+writeFileSync(sitemap, sub(readFileSync(sitemap, 'utf8'), /<\/urlset>/, `${xml}</urlset>`))
+
 rmSync(ssrDir, { recursive: true, force: true })
 console.log('prerender ok:', out.join(', '))

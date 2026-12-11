@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
+import Article from './pages/Article'
+import Articles from './pages/Articles'
 import { AnimatedBg } from './components/AnimatedBg'
 import { AuditForm } from './components/AuditForm'
 import { CaseStudies } from './components/CaseStudies'
@@ -25,6 +27,8 @@ export default function App() {
     <>
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/articoli" element={<Articles />} />
+        <Route path="/articoli/:slug" element={<Article />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/cookie-policy" element={<CookiePolicy />} />
         <Route path="/termini-e-condizioni" element={<TermsOfService />} />
@@ -72,6 +76,7 @@ function Landing() {
             <a href="#processo">Processo</a>
             <a href="#casi">Casi studio</a>
             <a href="#fondatore">Chi sono</a>
+            <Link to="/articoli">Articoli</Link>
           </div>
           <a href="#prezzi" className="btn btn-white nav-cta">Richiedi l'analisi gratuita</a>
           <button
@@ -92,6 +97,7 @@ function Landing() {
           <li><a href="#processo">Processo</a></li>
           <li><a href="#casi">Casi studio</a></li>
           <li><a href="#fondatore">Chi sono</a></li>
+          <li><Link to="/articoli">Articoli</Link></li>
         </ul>
         <a href="#prezzi" className="btn btn-white btn-lg">Richiedi l'analisi gratuita</a>
       </div>
@@ -297,6 +303,7 @@ function Landing() {
                 <a href="#processo">Processo</a>
                 <a href="#casi">Casi studio</a>
                 <a href="#fondatore">Chi sono</a>
+                <Link to="/articoli">Articoli</Link>
               </div>
               <div className="f-col">
                 <span className="h">Contatti</span>

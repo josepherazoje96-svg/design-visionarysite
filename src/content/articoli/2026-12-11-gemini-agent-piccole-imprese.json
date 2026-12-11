@@ -1,0 +1,64 @@
+{
+  "slug": "gemini-agent-google-piccole-imprese",
+  "titolo": "Il Gemini agent di Google arriva alle piccole imprese: cosa cambia per te",
+  "titoloPagina": "Gemini agent per piccole imprese: cosa cambia | Visionary",
+  "descrizione": "Google apre il Gemini agent anche alle piccole imprese: cosa fa, cosa sono i minis, come si prova e cosa controllare prima di collegare i dati dei clienti.",
+  "data": "2026-12-11",
+  "intro": "Dal 9 dicembre 2026 Google ha iniziato ad aprire il Gemini agent, il suo assistente per il lavoro, alle organizzazioni di ogni dimensione in tutto il mondo, piccole imprese comprese. L'attivazione è graduale. La differenza rispetto a una chat: gli dai un obiettivo e lui porta avanti il lavoro in più passaggi, dentro gli strumenti che colleghi.",
+  "sezioni": [
+    {
+      "titolo": "Che cos'è il Gemini agent?",
+      "paragrafi": [
+        "È un agente di intelligenza artificiale unico, che usi da web, telefono e direttamente dentro Google Workspace (Gmail, Chat, Documenti, Presentazioni). Secondo l'annuncio di Google:"
+      ],
+      "punti": [
+        "da un solo comando fa ricerche, analisi, file e codice in più passaggi;",
+        "continua a lavorare nel cloud anche se chiudi il computer;",
+        "si collega anche a strumenti non di Google, tra cui Microsoft 365, Salesforce, Slack e Jira."
+      ]
+    },
+    {
+      "titolo": "Cosa sono i \"minis\"?",
+      "paragrafi": [
+        "Sono agenti specializzati a cui affidi un compito ricorrente, spiegandolo a parole tue, senza scrivere codice. Possono essere personali oppure di squadra. Google indica che ognuno ha:"
+      ],
+      "punti": [
+        "una propria identità, riconoscibile come agente;",
+        "una persona responsabile;",
+        "accessi limitati a ciò che serve e azioni tracciate;",
+        "una richiesta di approvazione umana prima delle azioni delicate."
+      ],
+      "nota": "Al momento dell'annuncio i minis sono in anteprima, con distribuzione prevista nell'arco di dieci giorni."
+    },
+    {
+      "titolo": "Quanto costa e come si prova?",
+      "paragrafi": [
+        "Si può attivare online con il piano Team Standard, che parte con una prova gratuita di 30 giorni fino a 5 utenti, oppure con Team Premium, che offre un utilizzo cinque volte maggiore. I nuovi clienti di Google Workspace Business lo trovano già dentro le app.",
+        "L'annuncio non riporta i prezzi dopo la prova: controllali sul sito di Google prima di attivare un piano."
+      ]
+    },
+    {
+      "titolo": "Cosa cambia per la tua attività?",
+      "paragrafi": [
+        "Questa è la nostra lettura. Gli agenti stanno entrando negli strumenti che le aziende usano già, quindi provarli diventa più semplice. Un agente però lavora bene solo se informazioni e passaggi sono in ordine: se preventivi, richieste e appuntamenti vivono tra chat personali, fogli e memoria, ha poco da cui partire.",
+        "Prima di collegare tutto, consigliamo quattro cose:"
+      ],
+      "punti": [
+        "scegli un solo compito ripetitivo da cui partire;",
+        "decidi cosa non deve mai fare senza la tua approvazione;",
+        "controlla quali dati dei clienti potrà leggere e cosa prevede la tua informativa privacy;",
+        "dopo due settimane, verifica se ti ha fatto risparmiare tempo davvero."
+      ]
+    }
+  ],
+  "fonti": [
+    {
+      "nome": "Google, messaggio di Sundar Pichai (9 dicembre 2026, in inglese)",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+    },
+    {
+      "nome": "Google Cloud Blog, annuncio di Thomas Kurian (9 dicembre 2026, in inglese)",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+    }
+  ]
+}
