@@ -1,0 +1,63 @@
+{
+  "slug": "muse-meta-agente-ia-europa",
+  "titolo": "Muse di Meta arriva in Europa: l'assistente IA che lavora al posto tuo",
+  "titoloPagina": "Muse di Meta in Europa: cosa fa e cosa cambia | Visionary",
+  "descrizione": "Dal 7 dicembre 2026 Muse, l'agente IA personale di Meta, è disponibile nell'UE: cosa fa, cosa può vedere, cosa chiede prima di agire e cosa controllare prima di collegarlo.",
+  "data": "2026-12-11",
+  "intro": "Dal 7 dicembre 2026 Meta ha reso disponibile nell'Unione Europea Muse, il suo agente di intelligenza artificiale personale. Si usa da app e da WhatsApp: gli dici cosa ti serve, controlli il risultato e lui passa all'azione. È gratuito per la maggior parte degli usi, con piani a pagamento per chi ne vuole di più.",
+  "sezioni": [
+    {
+      "titolo": "Che cos'è Muse e cosa sa fare?",
+      "paragrafi": [
+        "Muse è un agente: non si limita a rispondere, porta avanti i compiti. Secondo l'annuncio di Meta, può trasformare una richiesta in un piano e lavorare tra le app e i siti che gli colleghi. Gli esempi citati da Meta:"
+      ],
+      "punti": [
+        "scrivere un'email o prenotare un viaggio, con il tuo via libera;",
+        "costruire strumenti su misura, come un tracker, un itinerario o una dashboard;",
+        "continuare a lavorare anche dopo che hai chiuso l'app, tornando da te quando serve una conferma;",
+        "trasformare un Reel salvato su Instagram in una lista della spesa, se colleghi Instagram.",
+        "leggere i commenti e i messaggi diretti su Instagram e scrivere le risposte con il tuo tono: l'invio può restare subordinato alla tua approvazione oppure no, a seconda di come lo imposti."
+      ],
+      "nota": "L'ultimo punto non è descritto nell'annuncio di Meta: è una funzione che emerge dall'uso di Muse collegato a Instagram. Gli altri punti sono quelli indicati da Meta."
+    },
+    {
+      "titolo": "Dove si usa e quanto costa?",
+      "paragrafi": [
+        "È disponibile per chi ha almeno 18 anni, nell'UE, su iOS, Android e sul sito muse.ai. Si può parlare con lo stesso Muse nell'app oppure in WhatsApp. Per le versioni a pagamento Meta parla di piani in abbonamento ma, nell'annuncio, non indica i prezzi: controllali nell'app prima di attivarne uno."
+      ]
+    },
+    {
+      "titolo": "Cosa può vedere e chi decide?",
+      "paragrafi": [
+        "Ogni Muse ha un proprio computer virtuale nel cloud, dove restano le tue informazioni e i tuoi accessi, separati dagli altri servizi di Meta. Secondo Meta:"
+      ],
+      "punti": [
+        "scegli tu a quali app collegarlo (email, calendario, Instagram, siti di acquisto) e quanto accesso dargli;",
+        "chiede il tuo consenso prima delle azioni importanti, come inviare un'email o fare un acquisto;",
+        "non vede le tue password né i metodi di pagamento;",
+        "puoi vedere tutto ciò che ha fatto e decidere cosa ricordare o dimenticare;",
+        "le conversazioni non vengono condivise con i sistemi pubblicitari di Meta;",
+        "potrai decidere se usare le tue interazioni per migliorare l'IA di Meta, e cambiare idea in qualsiasi momento."
+      ]
+    },
+    {
+      "titolo": "Cosa cambia per chi ha un'attività?",
+      "paragrafi": [
+        "Questa è la nostra lettura, non una promessa di Meta. Muse nasce per le persone, non per le aziende: ma i tuoi clienti e i tuoi collaboratori inizieranno ad avere un assistente che prenota, confronta e compra al posto loro, partendo anche da WhatsApp e da Instagram. Meta dice di lavorare con i negozi per rendere i loro siti più facili da usare per Muse.",
+        "Se vendi o prenoti online, conviene controllare quattro cose:"
+      ],
+      "punti": [
+        "che il tuo sito mostri con chiarezza servizi, prezzi, orari e come prenotare;",
+        "che le richieste su WhatsApp e Instagram ricevano una risposta rapida e ordinata;",
+        "che preventivi, appuntamenti e contatti stiano in un unico posto, non nella memoria di qualcuno.",
+        "prima di collegare a un assistente come questo account di lavoro con dati dei clienti, verifica cosa prevede la tua informativa privacy e quali accessi concedi."
+      ]
+    }
+  ],
+  "fonti": [
+    {
+      "nome": "Meta Newsroom, «Meet Muse: Your Personal AI Agent, Now in the EU» (7 dicembre 2026, in inglese)",
+      "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+    }
+  ]
+}
