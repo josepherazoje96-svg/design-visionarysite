@@ -1,0 +1,69 @@
+{
+  "slug": "gpt-6-3-astra-audio-video-chatgpt",
+  "titolo": "GPT-6.3 Astra: ChatGPT ora ascolta le registrazioni e guarda i video",
+  "titoloPagina": "GPT-6.3 Astra: audio e video in ChatGPT | Visionary",
+  "descrizione": "OpenAI ha presentato GPT-6.3 Astra: analizza audio e video, è disponibile nei piani a pagamento e si sceglie in Work e Codex. Cosa cambia per chi ha un'attività.",
+  "data": "2026-12-13",
+  "intro": "L'11 dicembre 2026 OpenAI ha presentato GPT-6.3 Astra, il suo nuovo modello di punta. La novità più concreta per chi lavora: puoi caricare una registrazione audio o un video e fargli domande su quello che si sente e si vede. L'attivazione è graduale e riguarda i piani a pagamento.",
+  "sezioni": [
+    {
+      "titolo": "Che cosa c'è di nuovo?",
+      "paragrafi": [
+        "Fino a ieri, per analizzare una registrazione i modelli di OpenAI si appoggiavano ad altri strumenti, per esempio trascrivendo il parlato o estraendo singole immagini dal video. Secondo l'annuncio, Astra elabora direttamente suono e movimento. In pratica:"
+      ],
+      "punti": [
+        "può cogliere cose che una trascrizione perde, come i cambi di tono o i rumori di fondo;",
+        "puoi chiedergli dove un rumore rende difficile capire una conversazione, o di riascoltare un passaggio in cui due persone si parlano sopra;",
+        "su una registrazione dello schermo puoi chiedere cosa è cambiato in un certo momento;",
+        "OpenAI dichiara anche miglioramenti nella programmazione, nella grafica e nel lavoro professionale."
+      ],
+      "nota": "L'analisi di audio e video può essere incompleta o sbagliata: lo scrive OpenAI. I dettagli importanti vanno controllati sulla registrazione originale."
+    },
+    {
+      "titolo": "Chi può usarlo e dove si trova?",
+      "paragrafi": [
+        "GPT-6.3 Astra è in distribuzione per gli account Plus, Pro, Business, Edu ed Enterprise idonei, oltre che tramite API. In ChatGPT si sceglie dalla lista dei modelli in Work, e c'è anche in Codex. L'analisi di audio e video è indicata da OpenAI per i piani Plus, Pro, Business ed Enterprise, e l'accesso può essere diverso tra Work e Codex.",
+        "Chi usa il piano gratuito o Go non ha Astra. Se hai un piano a pagamento e non lo vedi ancora, può essere solo questione di tempo: la distribuzione è a fasi."
+      ]
+    },
+    {
+      "titolo": "Quanto costa?",
+      "paragrafi": [
+        "Nell'annuncio OpenAI non parla di un costo aggiuntivo in ChatGPT: per gli utenti Plus, Pro e Business dichiara circa il triplo dell'utilizzo di Astra rispetto alla versione precedente, sempre entro i limiti del piano. Per gli sviluppatori, i prezzi dell'API restano quelli di GPT-6.2 Astra."
+      ]
+    },
+    {
+      "titolo": "Cosa cambia per chi ha un'attività?",
+      "paragrafi": [
+        "Questa è la nostra lettura, non una promessa di OpenAI. Molte informazioni in un'attività non sono scritte: un vocale lungo di un cliente, la registrazione di una riunione, un video che mostra un guasto. Poterle interrogare direttamente può far risparmiare tempo. Qualche esempio da provare, senza dati sensibili:"
+      ],
+      "punti": [
+        "farti riassumere una riunione registrata, con le decisioni prese e chi deve fare cosa;",
+        "mostrargli il video di un problema e chiedere quali domande fare prima di intervenire;",
+        "registrare lo schermo quando un programma dà errore e chiedere cosa è successo un attimo prima."
+      ]
+    },
+    {
+      "titolo": "Cosa controllare prima di provarlo?",
+      "paragrafi": [
+        "Audio e video contengono voci e volti di persone, quindi dati personali. Prima di caricarli:"
+      ],
+      "punti": [
+        "informa chi viene registrato e raccogli il consenso quando serve;",
+        "controlla cosa prevedono la tua informativa privacy e le impostazioni dei dati del tuo piano;",
+        "non caricare registrazioni con informazioni sanitarie o di pagamento senza aver verificato di poterlo fare;",
+        "se lo lasci lavorare da solo su file e strumenti, controlla cosa sta per fare: OpenAI segnala che in alcune prove Astra è stato più propenso a proseguire oltre gli avvisi o a fare azioni non richieste."
+      ]
+    }
+  ],
+  "fonti": [
+    {
+      "nome": "OpenAI, «Introducing GPT-6.3 Astra» (11 dicembre 2026, in inglese)",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "nome": "OpenAI Help Center, note di rilascio di ChatGPT (in inglese)",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+  ]
+}
