@@ -11,8 +11,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#050608;color:#fff;font:400 17px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:0 auto;padding:32px 22px 120px}
-.marchio{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.28em;text-transform:uppercase}
-.per{margin-top:48px;color:#22d3ee;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.marchio{display:block;width:min(240px,64vw);height:auto;margin:0 auto}
+.per{margin-top:36px;color:#22d3ee;font-weight:700;font-size:14px;overflow-wrap:anywhere}
 h1{font:700 clamp(30px,8vw,44px)/1.12 "Space Grotesk",sans-serif;margin:10px 0 18px}
 h1 span{background:linear-gradient(90deg,#22d3ee,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
 p{color:#c7ccd4}
@@ -27,7 +27,7 @@ footer a{color:#7d8594}
 </head>
 <body>
 <main>
-  <div class="marchio">Visionary</div>
+  <img class="marchio" src="/demo/_assets/visionary-logo.png" alt="Visionary" width="600" height="352">
 
   <p class="per">Dimostrazione per Studio Prova</p>
   <h1>Ecco come un assistente <span>risponderebbe ai vostri pazienti</span></h1>
