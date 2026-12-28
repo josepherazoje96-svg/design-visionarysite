@@ -191,21 +191,21 @@ export default function PrivacyPolicy() {
       <section className="legal-section">
         <h2>4. Dove si trovano i dati e trasferimenti</h2>
         <p>
-          Il sito e le automazioni sono ospitati su server Hostinger in Germania (Unione Europea). Alcuni dei fornitori elencati di seguito possono trattare i dati anche fuori dallo Spazio Economico Europeo, in particolare negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie del Capo V del GDPR: adesione al Data Privacy Framework UE-USA oppure Clausole Contrattuali Standard approvate dalla Commissione Europea.
+          Il sito e le automazioni sono ospitati su server in Germania (Unione Europea). Alcuni dei fornitori elencati di seguito possono trattare i dati anche fuori dallo Spazio Economico Europeo, in particolare negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie del Capo V del GDPR: adesione al Data Privacy Framework UE-USA oppure Clausole Contrattuali Standard approvate dalla Commissione Europea.
         </p>
       </section>
 
       <section className="legal-section">
         <h2>5. Divulgazione e condivisione dei dati</h2>
         <p>
-          Per gestire il sito e rispondere alle richieste usiamo questi fornitori, che trattano i dati per nostro conto:
+          Per gestire il sito e rispondere alle richieste usiamo queste categorie di fornitori, che trattano i dati per nostro conto (l’elenco con i nomi è disponibile su richiesta a info@visionaryntelligence.com):
         </p>
         <ul>
-          <li>Hostinger (server e hosting)</li>
-          <li>OpenAI (analisi delle richieste con intelligenza artificiale)</li>
-          <li>Zoho (casella di posta e invio delle email automatiche)</li>
-          <li>Supabase (archivio dei contatti)</li>
-          <li>HighLevel (gestione dei contatti e degli appuntamenti)</li>
+          <li>Fornitore di server e hosting</li>
+          <li>Fornitore di intelligenza artificiale, per analizzare le richieste</li>
+          <li>Fornitore di posta elettronica, per la casella e l’invio delle email automatiche</li>
+          <li>Fornitori di software per archiviare i contatti</li>
+          <li>Fornitori di software per gestire contatti e appuntamenti</li>
         </ul>
         <p>
           Trattiamo i Suoi dati personali con riservatezza e non li diffondiamo
