@@ -3,7 +3,7 @@ import { LegalLayout } from '../components/LegalLayout'
 
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout eyebrow="Note legali" title="Privacy Policy" updated="21-06-2026">
+    <LegalLayout eyebrow="Note legali" title="Privacy Policy" updated="28-12-2026">
       <section className="legal-section">
         <p>
           La presente Privacy Policy descrive le politiche e le procedure di Visionary relative
@@ -126,6 +126,24 @@ export default function PrivacyPolicy() {
       </section>
 
       <section className="legal-section">
+        <h2>Moduli e calcolatore</h2>
+        <ul>
+          <li><b>Modulo di richiesta:</b> nome, email, telefono (facoltativo), nome dell’azienda o attività, ruolo, sito web, fascia di fatturato, software usati, descrizione del problema, data e ora del consenso.</li>
+          <li><b>Calcolatore:</b> nome, email, i numeri che inserisce e la stima che ne risulta.</li>
+        </ul>
+        <p>
+          La preghiamo di non inserire dati di salute, dati di pazienti o di altre persone: per rispondere alla Sua richiesta non servono.
+        </p>
+      </section>
+
+      <section className="legal-section">
+        <h2>Uso di sistemi di intelligenza artificiale</h2>
+        <p>
+          Le informazioni inviate con i moduli e il calcolatore vengono lette da un sistema di intelligenza artificiale per capire il tipo di richiesta, preparare il report e la risposta via email. Alcune email partono in automatico. Non usiamo queste informazioni per prendere in modo solo automatico decisioni che producano effetti giuridici o che incidano in modo significativo su di Lei. Può chiedere in qualsiasi momento che se ne occupi una persona scrivendo a info@visionaryntelligence.com.
+        </p>
+      </section>
+
+      <section className="legal-section">
         <h2>2. Base giuridica del trattamento</h2>
         <p>
           Trattiamo i Suoi dati personali solo se disponiamo di una base giuridica valida, in
@@ -162,64 +180,34 @@ export default function PrivacyPolicy() {
 
       <section className="legal-section">
         <h2>3. Conservazione dei dati</h2>
-        <p>
-          Conserviamo i Suoi dati personali solo per il tempo necessario a conseguire le finalità
-          per cui sono stati raccolti o per adempiere ad obblighi di legge. In particolare:
-        </p>
         <ul>
-          <li>
-            I dati raccolti tramite il modulo di contatto (come nome, email, numero di telefono e
-            messaggio) vengono conservati per il tempo necessario a gestire e dare riscontro alla
-            Sua richiesta, e successivamente per un periodo ulteriore limitato, allo scopo di
-            poter rispondere a eventuali follow-up o verificare precedenti comunicazioni.
-          </li>
-          <li>
-            I dati trattati per finalità di marketing (es. l'indirizzo email per l'invio di
-            newsletter) sono conservati fino a che Lei decida di revocare il consenso o di
-            cancellare la sua iscrizione. Una volta ricevuta la revoca, i dati non saranno più
-            utilizzati per tali finalità, anche se potremmo conservarli ulteriormente se
-            necessario per dimostrare di aver dato seguito alla Sua richiesta.
-          </li>
-          <li>
-            I dati di navigazione raccolti a fini analitici vengono conservati per il tempo
-            necessario a elaborare statistiche aggregate e anonime sull'uso del Sito, dopodiché
-            vengono eliminati o resi anonimi (in conformità alle policy di conservazione del
-            fornitore di analisi come Google).
-          </li>
+          <li>Richieste e contatti che non diventano clienti: fino a 12 mesi dall’ultimo contatto.</li>
+          <li>Clienti: per la durata del rapporto e poi per il tempo richiesto dagli obblighi contabili e fiscali (di norma 10 anni).</li>
+          <li>Comunicazioni commerciali: fino alla revoca del consenso.</li>
+          <li>Può chiedere la cancellazione anche prima, scrivendo a info@visionaryntelligence.com.</li>
         </ul>
-        <p>
-          In generale, tutti i Suoi dati personali saranno conservati per il tempo strettamente
-          necessario a perseguire le finalità previste e, successivamente, per il tempo in cui
-          siamo soggetti a obblighi legali di conservazione o vi sia un legittimo interesse (ad
-          esempio, difesa in caso di eventuali contenziosi). Allo scadere di tali termini, i dati
-          saranno cancellati o resi anonimi in modo irreversibile.
-        </p>
       </section>
 
       <section className="legal-section">
-        <h2>4. Trasferimento dei dati</h2>
+        <h2>4. Dove si trovano i dati e trasferimenti</h2>
         <p>
-          I Suoi dati personali sono trattati principalmente all'interno dell'Unione Europea. Non
-          trasferiamo intenzionalmente i Suoi dati verso Paesi al di fuori dell'UE o dello Spazio
-          Economico Europeo (SEE). In particolare, l'infrastruttura tecnica che utilizziamo per
-          l'hosting del Sito è situata nell'UE: il sito visionaryntelligence.com è ospitato su
-          server forniti dal servizio di hosting SiteGround, localizzati in data center europei.
-          Questo assicura che i dati raccolti attraverso il Sito risiedano su server posti sotto
-          la giurisdizione UE.
-        </p>
-        <p>
-          Qualora in futuro si rendesse necessario trasferire alcuni dati personali verso Paesi
-          terzi (cioè al di fuori di UE/SEE), ci impegniamo a garantire che il trasferimento
-          avvenga in conformità al Capo V del GDPR. Ciò potrà includere, ad esempio, l'adozione di
-          Clausole Contrattuali Standard approvate dalla Commissione Europea, l'eventuale
-          adesione dei destinatari a programmi di certificazione internazionale (es. EU-US Data
-          Privacy Framework) o altre garanzie appropriate. In ogni caso, La informeremo di tale
-          trasferimento e, se richiesto, Le chiederemo il consenso.
+          Il sito e le automazioni sono ospitati su server Hostinger in Germania (Unione Europea). Alcuni dei fornitori elencati di seguito possono trattare i dati anche fuori dallo Spazio Economico Europeo, in particolare negli Stati Uniti. In questi casi il trasferimento avviene con le garanzie del Capo V del GDPR: adesione al Data Privacy Framework UE-USA oppure Clausole Contrattuali Standard approvate dalla Commissione Europea.
         </p>
       </section>
 
       <section className="legal-section">
         <h2>5. Divulgazione e condivisione dei dati</h2>
+        <p>
+          Per gestire il sito e rispondere alle richieste usiamo questi fornitori, che trattano i dati per nostro conto:
+        </p>
+        <ul>
+          <li>Hostinger (server e hosting)</li>
+          <li>OpenAI (analisi delle richieste con intelligenza artificiale)</li>
+          <li>Google (invio delle email automatiche)</li>
+          <li>Zoho (casella di posta)</li>
+          <li>Supabase (archivio dei contatti)</li>
+          <li>HighLevel (gestione dei contatti e degli appuntamenti)</li>
+        </ul>
         <p>
           Trattiamo i Suoi dati personali con riservatezza e non li diffondiamo
           indiscriminatamente. Tuttavia, potremmo condividere o divulgare alcuni dati a terzi
@@ -405,7 +393,7 @@ export default function PrivacyPolicy() {
         </p>
         <ul>
           <li><b>Email:</b> info@visionaryntelligence.com</li>
-          <li><b>Telefono:</b> 3793104418 / 3793104418</li>
+          <li><b>Telefono:</b> 379 310 4418</li>
           <li>
             <b>Modulo di contatto:</b> può eventualmente contattarci anche compilando il form di
             contatto disponibile sul nostro sito web visionaryntelligence.com (se presente).

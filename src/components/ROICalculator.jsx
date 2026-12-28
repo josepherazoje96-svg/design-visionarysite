@@ -122,7 +122,7 @@ export function ROICalculator() {
     } catch (_) {}
     setStato('loading')
     try {
-      await fetch(WEBHOOK_URL, {
+      const res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -150,6 +150,7 @@ export function ROICalculator() {
           },
         }),
       })
+      if (!res.ok) throw new Error(`invio fallito (${res.status})`)
       try { localStorage.setItem('roi_last', String(Date.now())) } catch (_) {}
       setStato('done')
     } catch {

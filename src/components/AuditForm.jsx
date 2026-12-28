@@ -10,6 +10,7 @@ export function AuditForm() {
   const [email, setEmail] = useState('')
   const [azienda, setAzienda] = useState('')
   const [ruolo, setRuolo] = useState('')
+  const [telefono, setTelefono] = useState('')
   const [sito, setSito] = useState('')
 
   const [fatturato, setFatturato] = useState('')
@@ -29,6 +30,10 @@ export function AuditForm() {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Inserisci un indirizzo email valido.')
+      return
+    }
+    if (telefono.trim() && !/^\+?[\d\s./()-]{6,20}$/.test(telefono.trim())) {
+      setError('Controlla il numero di telefono.')
       return
     }
     setStep(2)
@@ -62,13 +67,13 @@ export function AuditForm() {
     setSubmitting(true)
     const messaggio = `Ruolo: ${ruolo || '—'} | Sito: ${sito || '—'} | Fatturato: ${fatturato} | Software: ${software || '—'} | Collo di bottiglia: ${bottleneck} | Note: ${note || '—'}`
     try {
-      localStorage.setItem('audit_last', String(Date.now()))
-      await fetch('https://newn8n.visionaryntelligence.com/webhook/c497cc91-2714-4635-aa2b-afa9689d2abe', {
+      const res = await fetch('https://newn8n.visionaryntelligence.com/webhook/c497cc91-2714-4635-aa2b-afa9689d2abe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nome,
           email: email.trim().toLowerCase(),
+          telefono: telefono.trim(),
           azienda,
           sito: sito || '',
           ruolo: ruolo || '',
@@ -80,6 +85,14 @@ export function AuditForm() {
           consenso_data: new Date().toISOString(),
         }),
       })
+      if (!res.ok) throw new Error(`invio fallito (${res.status})`)
+    } catch (_) {
+      setError('La richiesta non è partita. Riprova tra poco o scrivi a info@visionaryntelligence.com.')
+      setSubmitting(false)
+      return
+    }
+    try {
+      localStorage.setItem('audit_last', String(Date.now()))
     } catch (_) {}
     setStep(3)
     setSubmitting(false)
@@ -172,25 +185,33 @@ export function AuditForm() {
                   <div className="form-fields">
                     <div className="form-group">
                       <label className="form-label" htmlFor="audit-nome">Nome e cognome</label>
-                      <input id="audit-nome" className="form-input" type="text" required
+                      <input id="audit-nome" className="form-input" type="text" required maxLength={80}
                         placeholder="Il tuo nome" autoComplete="name"
                         value={nome} onChange={e => setNome(e.target.value)} />
                     </div>
                     <div className="form-group">
                       <label className="form-label" htmlFor="audit-email">Email aziendale</label>
-                      <input id="audit-email" className="form-input" type="email" required
+                      <input id="audit-email" className="form-input" type="email" required maxLength={120}
                         placeholder="nome@azienda.com" autoComplete="email"
                         value={email} onChange={e => setEmail(e.target.value)} />
                     </div>
                     <div className="form-group">
+                      <label className="form-label" htmlFor="audit-telefono">
+                        Telefono <span className="optional">(facoltativo)</span>
+                      </label>
+                      <input id="audit-telefono" className="form-input" type="tel"
+                        placeholder="Per risentirci più in fretta" autoComplete="tel" maxLength={20}
+                        value={telefono} onChange={e => setTelefono(e.target.value)} />
+                    </div>
+                    <div className="form-group">
                       <label className="form-label" htmlFor="audit-azienda">Azienda</label>
-                      <input id="audit-azienda" className="form-input" type="text" required
+                      <input id="audit-azienda" className="form-input" type="text" required maxLength={120}
                         placeholder="Nome della tua azienda" autoComplete="organization"
                         value={azienda} onChange={e => setAzienda(e.target.value)} />
                     </div>
                     <div className="form-group">
                       <label className="form-label" htmlFor="audit-sito">Sito web</label>
-                      <input id="audit-sito" className="form-input" type="url"
+                      <input id="audit-sito" className="form-input" type="url" maxLength={200}
                         placeholder="https://www.tuaazienda.it" autoComplete="url"
                         value={sito} onChange={e => setSito(e.target.value)} />
                     </div>
@@ -200,6 +221,7 @@ export function AuditForm() {
                         <select id="audit-ruolo" className="form-input"
                           value={ruolo} onChange={e => setRuolo(e.target.value)}>
                           <option value="">Seleziona il tuo ruolo...</option>
+                          <option>Titolare</option>
                           <option>CEO / Founder</option>
                           <option>Co-Founder</option>
                           <option>Direttore Operativo</option>
@@ -237,7 +259,7 @@ export function AuditForm() {
                     </div>
                     <div className="form-group">
                       <label className="form-label" htmlFor="audit-software">Software e tool principali che usi</label>
-                      <input id="audit-software" className="form-input" type="text"
+                      <input id="audit-software" className="form-input" type="text" maxLength={200}
                         placeholder="es. HubSpot, Google Sheets, WhatsApp, Notion..."
                         value={software} onChange={e => setSoftware(e.target.value)} />
                     </div>
@@ -261,7 +283,7 @@ export function AuditForm() {
                         Descrivici brevemente la tua situazione{' '}
                         <span className="optional">(facoltativo)</span>
                       </label>
-                      <textarea id="audit-note" className="form-input form-textarea" rows={3}
+                      <textarea id="audit-note" className="form-input form-textarea" rows={3} maxLength={1500}
                         placeholder="Cosa ti blocca di più in questo momento? Cosa vorresti automatizzare prima?"
                         value={note} onChange={e => setNote(e.target.value)} />
                     </div>
