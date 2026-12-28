@@ -56,6 +56,9 @@ export default function PrivacyPolicy() {
             informazioni da Lei richieste.
           </li>
           <li>
+            <b>Report del calcolatore:</b> se lo accetta nella casella del calcolatore, per inviarLe il report e ricontattarLa sul risultato, anche con un'email automatica; può disiscriversi quando vuole.
+          </li>
+          <li>
             <b>Gestione di iscrizioni ai servizi:</b> per gestire la Sua eventuale iscrizione ai
             servizi offerti, ad esempio la sottoscrizione alla nostra newsletter (quando
             applicabile) o ad altri servizi a cui ha aderito.

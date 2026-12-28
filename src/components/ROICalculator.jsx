@@ -129,6 +129,7 @@ export function ROICalculator() {
           nome: nome.trim(),
           email: email.trim().toLowerCase(),
           consenso_privacy: true,
+          consenso_ricontatto: true,
           consenso_data: new Date().toISOString(),
           inputs: {
             leadAlMese: valori.leadAlMese,
@@ -312,7 +313,7 @@ export function ROICalculator() {
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                   <span>
                     Ho letto l'<Link to="/privacy-policy">informativa privacy</Link> e acconsento
-                    a ricevere il report via email.
+                    a ricevere il report via email e a essere ricontattato sul risultato.
                   </span>
                 </label>
                 {(errore || stato === 'error') && (
