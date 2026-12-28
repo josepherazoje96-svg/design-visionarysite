@@ -203,8 +203,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li>Hostinger (server e hosting)</li>
           <li>OpenAI (analisi delle richieste con intelligenza artificiale)</li>
-          <li>Google (invio delle email automatiche)</li>
-          <li>Zoho (casella di posta)</li>
+          <li>Zoho (casella di posta e invio delle email automatiche)</li>
           <li>Supabase (archivio dei contatti)</li>
           <li>HighLevel (gestione dei contatti e degli appuntamenti)</li>
         </ul>
