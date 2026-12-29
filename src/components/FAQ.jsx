@@ -3,7 +3,7 @@ import { useState, useRef } from 'react'
 const FAQS = [
   {
     q: 'Costa troppo per la mia azienda.',
-    a: 'Dipende da quante ore a settimana il tuo team spende su lavoro ripetitivo. Se spende 10 ore/settimana e un\'ora costa 25 €, sono 1.000 €/mese in lavoro che un sistema può fare. La maggior parte dei clienti recupera il costo entro il primo mese. Prima di decidere, calcoliamo insieme quanto ti stanno costando queste ore.',
+    a: 'Dipende da quanto vale per te un cliente. Se il valore è medio-alto, spesso ne bastano pochi recuperati per ripagare il costo già nel primo mese: facciamo il conto insieme in videocall.',
   },
   {
     q: 'Quanto tempo ci vuole prima di vedere i risultati?',
@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: 'I dati dei miei clienti dove vanno a finire?',
-    a: 'Lavoriamo sulle tue piattaforme. I tuoi dati restano nei tuoi strumenti: non li trasferiamo, non li archiviamo su server di terze parti.',
+    a: 'I tuoi dati restano tuoi. Per far funzionare il sistema usiamo fornitori esterni che rispettano il GDPR, e ti diciamo di che tipo sono.',
   },
 ]
 
