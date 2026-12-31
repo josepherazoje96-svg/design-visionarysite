@@ -320,7 +320,7 @@ function Landing() {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 Visionary. Tutti i diritti riservati.</span>
+            <span>© 2026 Visionary di Joseph Erazo Rodriguez · P.IVA 13114770012 · Torino. Tutti i diritti riservati.</span>
           </div>
         </div>
       </footer>

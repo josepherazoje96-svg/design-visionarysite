@@ -36,7 +36,7 @@ export function LegalLayout({ eyebrow, title, updated, children }) {
               <a href="mailto:info@visionaryntelligence.com">info@visionaryntelligence.com</a>
             </span>
             <button type="button" className="f-link-btn" onClick={openCookiePrefs}>Gestisci cookie</button>
-            <span>© 2026 Visionary. Tutti i diritti riservati.</span>
+            <span>© 2026 Visionary di Joseph Erazo Rodriguez · P.IVA 13114770012 · Torino. Tutti i diritti riservati.</span>
           </div>
         </div>
       </footer>

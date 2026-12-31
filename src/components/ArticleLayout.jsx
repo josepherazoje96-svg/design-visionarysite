@@ -26,7 +26,7 @@ export function ArticleLayout({ children }) {
             <Link to="/articoli">Tutti gli articoli</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>
             <button type="button" className="f-link-btn" onClick={openCookiePrefs}>Gestisci cookie</button>
-            <span>© 2026 Visionary. Tutti i diritti riservati.</span>
+            <span>© 2026 Visionary di Joseph Erazo Rodriguez · P.IVA 13114770012 · Torino. Tutti i diritti riservati.</span>
           </div>
         </div>
       </footer>
